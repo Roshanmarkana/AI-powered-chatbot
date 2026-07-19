@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>LD RAJANI - Sign In</title>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Google Fonts: Playfair Display & Hanken Grotesk -->
+    <link href="https://fonts.googleapis" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#040e1f",
+                    "outline-variant": "#44474c",
+                    "on-secondary-container": "#d4b478",
+                    "on-tertiary-fixed-variant": "#45464d",
+                    "error-container": "#93000a",
+                    "background": "#091325",
+                    "tertiary-fixed-dim": "#c6c6ce",
+                    "on-primary-fixed-variant": "#3a4859",
+                    "secondary-container": "#5c4614",
+                    "inverse-primary": "#525f71",
+                    "on-surface-variant": "#c4c6cc",
+                    "secondary-fixed-dim": "#e3c285",
+                    "on-error-container": "#ffdad6",
+                    "surface": "#091325",
+                    "primary": "#bac8dc",
+                    "on-secondary-fixed-variant": "#594312",
+                    "surface-container-highest": "#2b3548",
+                    "secondary-fixed": "#ffdea3",
+                    "surface-tint": "#bac8dc",
+                    "surface-variant": "#2b3548",
+                    "inverse-surface": "#d9e2fb",
+                    "on-tertiary-container": "#81828a",
+                    "inverse-on-surface": "#273143",
+                    "primary-fixed": "#d6e4f9",
+                    "secondary": "#e3c285",
+                    "surface-container-high": "#202a3d",
+                    "on-primary": "#243141",
+                    "on-secondary-fixed": "#261900",
+                    "surface-container-low": "#111c2d",
+                    "primary-container": "#0d1b2a",
+                    "surface-container": "#162032",
+                    "primary-fixed-dim": "#bac8dc",
+                    "on-tertiary-fixed": "#1a1b21",
+                    "on-secondary": "#402d00",
+                    "tertiary-container": "#181a20",
+                    "outline": "#8e9196",
+                    "tertiary": "#c6c6ce",
+                    "on-error": "#690005",
+                    "on-tertiary": "#2e3036",
+                    "on-background": "#d9e2fb",
+                    "surface-bright": "#2f394c",
+                    "tertiary-fixed": "#e2e2ea",
+                    "on-primary-container": "#768497",
+                    "error": "#ffb4ab",
+                    "on-surface": "#d9e2fb",
+                    "on-primary-fixed": "#0f1c2c",
+                    "surface-dim": "#091325"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "32px",
+                    "section-gap": "120px",
+                    "unit": "8px",
+                    "margin-mobile": "24px",
+                    "container-max": "1440px",
+                    "margin-desktop": "80px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Hanken Grotesk"],
+                    "display-lg": ["Playfair Display"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-md": ["Playfair Display"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.2em", "fontWeight": "500" }],
+                    "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "0.05em", "fontWeight": "300" }],
+                    "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0px", "fontWeight": "400" }],
+                    "headline-md": ["32px", { "lineHeight": "1.3", "letterSpacing": "0.02em", "fontWeight": "400" }],
+                    "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "300" }],
+                    "display-lg-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "0.03em", "fontWeight": "300" }]
+            }
+        },
+        }
+      }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(30, 58, 95, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(200, 169, 110, 0.2);
+        }
+       
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #C8A96E 0%, #E8C97A 50%, #C8A96E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gold-btn-gradient {
+            background: linear-gradient(135deg, #C8A96E 0%, #E8C97A 50%, #C8A96E 100%);
+        }
+
+        .glow-gold {
+            box-shadow: inset 0 0 40px rgba(200, 169, 110, 0.1);
+        }
+
+        .sparkle-container {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .sparkle {
+            position: absolute;
+            background-color: #C8A96E;
+            border-radius: 50%;
+            opacity: 0;
+            animation: float-sparkle 8s infinite ease-in-out;
+        }
+
+        @keyframes float-sparkle {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+        }
+
+        .diamond-vector {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .diamond-line {
+            stroke: #C8A96E;
+            stroke-width: 0.5;
+            fill: none;
+        }
+       
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #091325;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2b3548;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen custom-scrollbar antialiased selection:bg-secondary selection:text-surface">
+<main class="flex min-h-screen w-full flex-col lg:flex-row">
+<section class="relative flex flex-col justify-between w-full lg:w-[58%] bg-gradient-to-br from-primary-container to-surface-container overflow-hidden min-h-[512px] lg:min-h-screen p-margin-mobile lg:p-margin-desktop border-b lg:border-b-0 lg:border-r border-[#C8A96E]/20">
+<div class="absolute inset-0 glow-gold pointer-events-none"></div>
+<div class="sparkle-container" id="sparkles"></div>
+<svg class="diamond-vector" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<polygon class="diamond-line" points="50,10 90,40 50,90 10,40"></polygon>
+<polygon class="diamond-line" points="50,10 70,40 50,90 30,40"></polygon>
+<line class="diamond-line" x1="10" x2="90" y1="40" y2="40"></line>
+<line class="diamond-line" x1="30" x2="70" y1="40" y2="40"></line>
+<line class="diamond-line" x1="50" x2="50" y1="10" y2="90"></line>
+</svg>
+<div class="relative z-20">
+<h1 class="font-display-lg text-[18px] text-[#C8A96E] uppercase tracking-[0.3em] leading-none mb-4">LD RAJANI</h1>
+<div class="w-[40px] h-[1px] bg-[#C8A96E] opacity-50"></div>
+</div>
+<div class="relative z-20 flex flex-col justify-center items-start lg:items-center text-left lg:text-center mt-12 lg:mt-0 max-w-2xl mx-auto">
+<h2 class="font-display-lg text-[42px] text-white font-light leading-[1.2] mb-6">Where Every Diamond<br/>Tells A Story</h2>
+<p class="font-body-lg text-[#D8D8E0] italic">Purveyors of Exceptional Diamonds &amp; Fine Jewellery</p>
+</div>
+<div class="relative z-20 flex flex-wrap justify-start lg:justify-center gap-6 lg:gap-10 mt-12 lg:mt-0 font-label-caps text-[10px] text-[#C8A96E] tracking-[0.2em] uppercase">
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px]">diamond</span><span>Est. 1985</span></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px]">verified</span><span>GIA Certified</span></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px]">public</span><span>Worldwide Shipping</span></div>
+</div>
+<div class="hidden lg:block absolute left-8 top-8 bottom-8 w-[1px] bg-[#C8A96E]/20"></div>
+<div class="hidden lg:block absolute left-8 right-8 bottom-8 h-[1px] bg-[#C8A96E]/20"></div>
+</section>
+
+<section class="flex flex-col items-center justify-between w-full lg:w-[42%] bg-[#0A1628] min-h-[512px] lg:min-h-screen p-margin-mobile relative">
+<div class="w-full max-w-md flex flex-col relative z-20 my-auto">
+<div class="glass-panel rounded-[16px] p-8 lg:p-12 mb-8" id="loginCard">
+<div class="flex flex-col items-center text-center mb-8">
+<span class="material-symbols-outlined text-[32px] text-[#C8A96E] mb-4">diamond</span>
+<h3 class="font-display-lg text-[28px] text-white mb-2">Welcome Back</h3>
+<p class="font-body-md text-[#D8D8E0] text-[14px] italic">Sign in to your exclusive account</p>
+<div class="w-full h-[1px] bg-gradient-to-r from-transparent via-[#C8A96E]/30 to-transparent mt-6"></div>
+</div>
+
+<form class="flex flex-col gap-6" id="loginForm">
+<div id="errorContainer" class="hidden flex items-start gap-3 p-3 rounded-lg border border-red-500/30 bg-red-950/20 text-[13.5px] text-red-300">
+  <span class="material-symbols-outlined text-[18px] text-red-400 mt-0.5">error</span>
+  <span id="errorMessage"></span>
+</div>
+
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
+<span class="material-symbols-outlined text-[#C8A96E] text-[18px]">mail</span>
+</div>
+<input class="w-full bg-primary-container border border-[#C8A96E]/30 text-white text-[14px] rounded-lg block pl-12 p-3 focus:ring-[#C8A96E]/50 focus:border-[#C8A96E] transition-colors placeholder-[#D8D8E0]/50" id="email" placeholder="Email Address" required="" type="email"/>
+</div>
+
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
+<span class="material-symbols-outlined text-[#C8A96E] text-[18px]">lock</span>
+</div>
+<input class="w-full bg-primary-container border border-[#C8A96E]/30 text-white text-[14px] rounded-lg block pl-12 p-3 focus:ring-[#C8A96E]/50 focus:border-[#C8A96E] transition-colors placeholder-[#D8D8E0]/50" id="password" placeholder="Password" required="" type="password"/>
+</div>
+
+<div class="flex justify-end">
+<a class="font-label-caps text-[10px] text-[#C8A96E] hover:text-[#E8C97A] transition-colors tracking-wider" href="#">Forgot your password?</a>
+</div>
+
+<button id="signInButton" class="w-full h-[48px] gold-btn-gradient text-primary-container font-label-caps text-[12px] rounded-lg hover:opacity-90 transition-opacity flex justify-center items-center gap-2 mt-2" type="submit">
+<span id="buttonText">SIGN IN</span>
+<span id="buttonIcon" class="material-symbols-outlined text-[16px]">arrow_right_alt</span>
+</button>
+
+<div class="flex items-center py-2">
+<div class="flex-grow h-[1px] bg-[#C8A96E]/10"></div>
+<span class="px-4 font-label-caps text-[10px] text-[#D8D8E0]/50">OR</span>
+<div class="flex-grow h-[1px] bg-[#C8A96E]/10"></div>
+</div>
+
+<button class="w-full h-[48px] bg-white/5 border border-[#C8A96E]/40 text-white font-body-md text-[14px] rounded-lg hover:bg-white/10 transition-colors flex justify-center items-center gap-3" type="button">
+<svg fill="none" height="18" viewBox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+<span>Sign in with Google</span>
+</button>
+</form>
+</div>
+
+<div class="text-center font-body-md text-[14px]">
+<span class="text-[#D8D8E0]">New client? </span>
+<a class="text-[#C8A96E] hover:text-[#E8C97A] transition-colors underline decoration-[#C8A96E]/50 underline-offset-4" href="#">Request an Invitation</a>
+</div>
+</div>
+
+<div class="w-full text-center mt-8 pb-4 pointer-events-none">
+<span class="font-label-caps text-[9px] text-[#D8D8E0]/40 tracking-widest">LD RAJANI © 2025 · ALL RIGHTS RESERVED</span>
+</div>
+</section>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const container = document.getElementById('sparkles');
+  const sparkleCount = 20;
+
+  for (let i = 0; i < sparkleCount; i++) {
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+
+    const size = Math.random() * 3 + 1;
+    const posX = Math.random() * 100;
+    const posY = Math.random() * 100;
+    const delay = Math.random() * 8;
+    const duration = Math.random() * 4 + 4;
+
+    sparkle.style.width = `${size}px`;
+    sparkle.style.height = `${size}px`;
+    sparkle.style.left = `${posX}%`;
+    sparkle.style.top = `${posY}%`;
+    sparkle.style.animationDelay = `${delay}s`;
+    sparkle.style.animationDuration = `${duration}s`;
+
+    container.appendChild(sparkle);
+  }
+
+  const loginForm = document.getElementById('loginForm');
+  const emailInput = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+  const errorContainer = document.getElementById('errorContainer');
+  const errorMessage = document.getElementById('errorMessage');
+  const signInButton = document.getElementById('signInButton');
+  const buttonText = document.getElementById('buttonText');
+  const buttonIcon = document.getElementById('buttonIcon');
+  const loginCard = document.getElementById('loginCard');
+
+  const EXECUTIVES = [
+    { email: 'manoj.markana@ldrajani.com', pass: 'LDR@2025', name: 'Manoj Markana', role: 'Founder & CEO' },
+    { email: 'ceo@ldrajani.com', pass: 'LDR@2025', name: 'Manoj Markana', role: 'Founder & CEO' }
+  ];
+
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    errorContainer.classList.add('hidden');
+
+    const emailVal = emailInput.value.trim().toLowerCase();
+    const passVal = passwordInput.value;
+
+    const exec = EXECUTIVES.find(ex => (ex.email === emailVal || emailVal === 'ceo') && ex.pass === passVal);
+    if (!exec) {
+      errorMessage.textContent = 'Access Denied — Invalid credentials. Authorized personnel only.';
+      errorContainer.classList.remove('hidden');
+
+      loginCard.style.transform = 'translateX(0px)';
+      let shakeCount = 0;
+      const shakeInterval = setInterval(() => {
+        loginCard.style.transform = shakeCount % 2 === 0 ? 'translateX(-6px)' : 'translateX(6px)';
+        shakeCount++;
+        if (shakeCount >= 6) { clearInterval(shakeInterval); loginCard.style.transform = 'none'; }
+      }, 50);
+      return;
+    }
+
+    signInButton.disabled = true;
+    buttonText.textContent = 'AUTHENTICATING...';
+    buttonIcon.textContent = 'sync';
+    buttonIcon.classList.add('animate-spin');
+
+    sessionStorage.setItem('ld_user', JSON.stringify({ name: exec.name, role: exec.role }));
+
+    setTimeout(() => {
+      buttonText.textContent = 'ACCESS GRANTED';
+      buttonIcon.textContent = 'check_circle';
+      buttonIcon.classList.remove('animate-spin');
+      signInButton.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+      signInButton.style.color = '#fff';
+
+      setTimeout(() => { window.location.href = '/chatbot'; }, 1000);
+    }, 1500);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>LD RAJANI — AI Assistant</title>
+  <meta name="description" content="LD Rajani Private AI Assistant — Executive Intelligence."/>
+
+  <script>
+    (function() {
+      let raw = sessionStorage.getItem('ld_user');
+      if (!raw) {
+        const defaultUser = { name: 'Manoj Markana', role: 'Founder & CEO' };
+        sessionStorage.setItem('ld_user', JSON.stringify(defaultUser));
+        raw = JSON.stringify(defaultUser);
+      }
+      const user = JSON.parse(raw);
+      const names = user.name.split(' ');
+      window.userInitials = names.length > 1 ? (names[0][0] + names[names.length - 1][0]) : names[0][0];
+      window.userName = user.name;
+      window.userRole = user.role;
+    })();
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "bg-base": "#0A1628",
+            "primary-container": "#0d1b2a",
+            "surface-container": "#162032",
+          },
+          fontFamily: {
+            "display": ["Playfair Display", "serif"],
+            "body": ["Hanken Grotesk", "sans-serif"],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+
+    .glow-bg {
+      background:
+        radial-gradient(circle 750px at 50% 50%, rgba(30, 58, 95, 0.3) 0%, transparent 85%),
+        radial-gradient(circle 350px at 50% 50%, rgba(200, 169, 110, 0.05) 0%, transparent 75%),
+        #0A1628;
+    }
+
+    .glass-input {
+      background: rgba(30, 58, 95, 0.4);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(200, 169, 110, 0.2);
+    }
+
+    .glass-input:focus-within {
+      border-color: rgba(200, 169, 110, 0.5);
+      box-shadow: 0 0 25px rgba(200, 169, 110, 0.15);
+    }
+
+    .glass-dropdown {
+      background: rgba(10, 22, 40, 0.96);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(200, 169, 110, 0.22);
+    }
+
+    .glass-bubble-ai {
+      background: rgba(30, 58, 95, 0.4);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(200, 169, 110, 0.2);
+    }
+
+    .glass-bubble-user {
+      background: rgba(200, 169, 110, 0.07);
+      border: 1px solid rgba(200, 169, 110, 0.2);
+    }
+
+    .diamond-vector {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 650px;
+      height: 650px;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .diamond-line {
+      stroke: #C8A96E;
+      stroke-width: 0.5;
+      fill: none;
+    }
+
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #C8A96E 0%, #E8C97A 50%, #C8A96E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #C8A96E 0%, #E8C97A 50%, #C8A96E 100%);
+    }
+
+    .chip {
+      background: rgba(30, 58, 95, 0.25);
+      border: 1px solid rgba(200, 169, 110, 0.15);
+      color: rgba(216, 216, 224, 0.7);
+      transition: all 0.2s ease;
+    }
+    .chip:hover {
+      color: #E8C97A;
+      border-color: rgba(200, 169, 110, 0.45);
+      background: rgba(200, 169, 110, 0.08);
+    }
+
+    .diamond-sparkle {
+      position: absolute;
+      color: #C8A96E;
+      text-shadow: 0 0 5px rgba(200, 169, 110, 0.6);
+      pointer-events: none;
+      opacity: 0;
+      animation: fallSparkle linear infinite;
+    }
+    @keyframes fallSparkle {
+      0% { transform: translateY(-5vh) rotate(0deg) scale(0.4); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(105vh) rotate(360deg) scale(0.8); opacity: 0; }
+    }
+
+    .dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: #C8A96E;
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.3; }
+      30% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    .bubble { animation: rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll::-webkit-scrollbar { width: 4px; }
+    .scroll::-webkit-scrollbar-track { background: transparent; }
+    .scroll::-webkit-scrollbar-thumb { background: rgba(200, 169, 110, 0.15); border-radius: 4px; }
+
+    ::selection { background: rgba(200, 169, 110, 0.2); }
+  </style>
+</head>
+
+<body class="glow-bg text-[#D8D8E0] font-body antialiased flex flex-col h-screen overflow-hidden relative">
+
+  <svg class="diamond-vector" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <polygon class="diamond-line" points="50,10 90,40 50,90 10,40"></polygon>
+    <polygon class="diamond-line" points="50,10 70,40 50,90 30,40"></polygon>
+    <line class="diamond-line" x1="10" x2="90" y1="40" y2="40"></line>
+    <line class="diamond-line" x1="30" x2="70" y1="40" y2="40"></line>
+    <line class="diamond-line" x1="50" x2="50" y1="10" y2="90"></line>
+  </svg>
+
+  <div id="sparkles" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+
+  <header class="relative z-20 shrink-0 flex items-center justify-between px-6 h-[58px] border-b border-[#C8A96E]/12 bg-[#0A1628]/60 backdrop-blur-xl">
+    <div class="flex items-center gap-2.5">
+      <svg width="18" height="18" viewBox="0 0 100 100" fill="none">
+        <defs>
+          <linearGradient id="dg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E8C97A"/>
+            <stop offset="50%" stop-color="#C8A96E"/>
+            <stop offset="100%" stop-color="#A8841E"/>
+          </linearGradient>
+        </defs>
+        <polygon points="50,5 30,35 50,30 70,35" fill="url(#dg)"/>
+        <polygon points="50,5 12,42 30,35" fill="url(#dg)" opacity="0.6"/>
+        <polygon points="50,5 70,35 88,42" fill="url(#dg)" opacity="0.7"/>
+        <polygon points="12,42 50,30 50,95" fill="url(#dg)" opacity="0.28"/>
+        <polygon points="88,42 50,30 50,95" fill="url(#dg)" opacity="0.22"/>
+        <polygon points="50,5 12,42 50,95 88,42" fill="none" stroke="rgba(232,201,122,0.45)" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <h1 class="font-display text-[12.5px] text-[#C8A96E] tracking-[0.25em] uppercase leading-none">LD Rajani</h1>
+        <p style="font-size:7.5px;letter-spacing:0.2em;color:rgba(216,216,224,0.3);font-family:'Hanken Grotesk';text-transform:uppercase;margin-top:2px;">Intelligence</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-1.5 px-3 py-1 rounded-full border border-green-500/20 bg-green-500/5">
+        <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+        <span style="font-family:'Hanken Grotesk';font-size:8.5px;letter-spacing:0.18em;color:rgba(74,222,128,0.85);text-transform:uppercase;">Secure</span>
+      </div>
+
+      <div class="relative">
+        <button onclick="toggleDropdown()" class="w-8 h-8 rounded-full gold-btn flex items-center justify-center shadow-[0_0_12px_rgba(200,169,110,0.22)] focus:outline-none">
+          <span class="font-display text-[10px] text-[#091325] font-semibold" id="avatarInitials">MM</span>
+        </button>
+        <div id="profileDropdown" class="hidden absolute right-0 mt-3 w-56 glass-dropdown rounded-xl shadow-xl z-50 p-4 transition-all duration-300">
+          <p class="font-display text-[14px] text-white leading-tight" id="dropName">Manoj Markana</p>
+          <p style="font-size:8.5px;letter-spacing:0.14em;color:#C8A96E;text-transform:uppercase;font-family:'Hanken Grotesk';margin-top:3.5px;" id="dropRole">Founder & CEO</p>
+          <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-[#C8A96E]/20 to-transparent my-3"></div>
+          <button onclick="signOut()" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[#D8D8E0]/50 hover:text-red-400 hover:bg-red-950/20 transition-all duration-200 text-left">
+            <span class="material-symbols-outlined text-[16px]">logout</span>
+            <span style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-family:'Hanken Grotesk';">Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col min-h-0 relative z-10">
+    <div class="flex flex-col h-full w-full max-w-3xl mx-auto px-6 py-6 justify-center transition-all duration-500" id="mainContainer">
+      
+      <!-- Centered Welcome Header (Disappears when chat starts) -->
+      <div id="welcomeHeader" class="text-center mb-8 transition-opacity duration-300">
+        <h2 id="welcomeTitle" class="font-display text-[36px] md:text-[46px] text-white font-light leading-tight mb-2">
+          Welcome to <span class="gold-text-gradient font-medium">LD Rajani Executive Assistant</span>
+        </h2>
+        <p id="welcomeSubtitle" class="font-body text-[16px] md:text-[18px] text-[#D8D8E0]/60">Executive Intelligence & HR System</p>
+      </div>
+
+      <!-- Chat Feed (Only visible when active) -->
+      <div id="chatFeed" class="flex-1 overflow-y-auto scroll hidden pr-2 py-4 space-y-6 mb-4">
+        <!-- System Status Node -->
+        <div class="flex justify-center bubble">
+          <div class="glass-bubble-ai px-5 py-2 rounded-full flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[#C8A96E] text-[12px]">diamond</span>
+            <span class="system-status-text" style="font-family:'Hanken Grotesk';font-size:9px;letter-spacing:0.2em;color:rgba(200,169,110,0.7);text-transform:uppercase;">Private Intelligence System · Ready</span>
+            <span class="material-symbols-outlined text-[#C8A96E] text-[12px]">diamond</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full flex flex-col items-center">
+        <!-- Pill Input Bar -->
+        <div class="w-full glass-input rounded-[32px] flex items-end gap-3 p-3 transition-all duration-300 relative">
+          <!-- Language Selector -->
+          <div class="relative shrink-0 flex items-center justify-center">
+            <button onclick="toggleLanguageDropdown(event)" class="p-2.5 text-[#D8D8E0]/40 hover:text-[#C8A96E] transition-colors flex items-center justify-center focus:outline-none" type="button" id="languageBtn" title="Change Language">
+              <span class="material-symbols-outlined text-[20px]">translate</span>
+            </button>
+            <!-- Language Dropdown -->
+            <div id="languageDropdown" class="hidden absolute bottom-full left-0 mb-3 w-40 glass-dropdown rounded-xl shadow-xl z-50 p-1">
+              <button onclick="changeLanguage('en')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-[#D8D8E0]/70 hover:text-[#E8C97A] hover:bg-white/5 transition-all duration-200 text-left">
+                <span style="font-family:'Hanken Grotesk';font-size:11px;letter-spacing:0.05em;text-transform:uppercase;">English</span>
+                <span class="material-symbols-outlined text-[14px] text-[#C8A96E] hidden check-icon" id="check-en">check</span>
+              </button>
+              <button onclick="changeLanguage('hi')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-[#D8D8E0]/70 hover:text-[#E8C97A] hover:bg-white/5 transition-all duration-200 text-left">
+                <span style="font-family:'Hanken Grotesk';font-size:11px;letter-spacing:0.05em;">हिन्दी (Hindi)</span>
+                <span class="material-symbols-outlined text-[14px] text-[#C8A96E] hidden check-icon" id="check-hi">check</span>
+              </button>
+              <button onclick="changeLanguage('gu')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-[#D8D8E0]/70 hover:text-[#E8C97A] hover:bg-white/5 transition-all duration-200 text-left">
+                <span style="font-family:'Hanken Grotesk';font-size:11px;letter-spacing:0.05em;">ગુજરાતી (Gujarati)</span>
+                <span class="material-symbols-outlined text-[14px] text-[#C8A96E] hidden check-icon" id="check-gu">check</span>
+              </button>
+            </div>
+          </div>
+          <textarea id="chatInput" class="flex-1 bg-transparent border-none focus:ring-0 resize-none min-h-[44px] max-h-40 py-2.5 px-2 text-[15px] text-[#D8D8E0] placeholder-[#D8D8E0]/40 outline-none leading-relaxed" placeholder="Ask the Intelligence..." rows="1" onkeydown="handleKey(event)" oninput="autoGrow(this)"></textarea>
+          <button onclick="send()" aria-label="Send" class="gold-btn w-11 h-11 rounded-full flex items-center justify-center shrink-0 hover:opacity-90 hover:shadow-[0_0_16px_rgba(200,169,110,0.35)] transition-all duration-200 group" type="button">
+            <span class="material-symbols-outlined text-[#091325] text-[18px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">send</span>
+          </button>
+        </div>
+
+        <!-- Suggestion Chips -->
+        <div id="suggestionChips" class="flex flex-wrap justify-center gap-3 mt-6 transition-all duration-300">
+          <button class="chip px-4 py-2 rounded-full font-body text-[12px] tracking-wide" onclick="handleChip('Find the employee with the highest salary along with their department name and designation.')">Highest Paid Employee</button>
+          <button class="chip px-4 py-2 rounded-full font-body text-[12px] tracking-wide" onclick="handleChip('Show the top 5 highest paid employees with their salary, department, and status.')">Top 5 Salaries</button>
+          <button class="chip px-4 py-2 rounded-full font-body text-[12px] tracking-wide" onclick="handleChip('Show the average performance rating of every department along with average employee salary.')">Department Performance</button>
+          <button class="chip px-4 py-2 rounded-full font-body text-[12px] tracking-wide" onclick="handleChip('Find the department with the maximum number of active employees and show its average salary.')">Active Employees</button>
+        </div>
+
+        <!-- Security Label -->
+        <p id="securityLabel" class="text-center mt-4 text-[9px] tracking-[0.25em] text-[#D8D8E0]/20 uppercase">
+          Confidential · Encrypted · LD Rajani © 2025
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Generate subtle falling diamond sparkles in the background
+    (() => {
+      const c = document.getElementById('sparkles');
+      const particleCount = 35;
+
+      for (let i = 0; i < particleCount; i++) {
+        const p = document.createElement('div');
+        p.classList.add('diamond-sparkle');
+        p.innerHTML = '◆'; // unicode diamond shape
+        
+        const size = Math.random() * 6 + 4; // 4px to 10px
+        const left = Math.random() * 100; // 0% to 100%
+        const delay = Math.random() * 12; // 0s to 12s delay
+        const duration = Math.random() * 8 + 6; // 6s to 14s fall time
+        
+        Object.assign(p.style, {
+          fontSize: size + 'px',
+          left: left + '%',
+          animationDelay: delay + 's',
+          animationDuration: duration + 's',
+          opacity: 0
+        });
+        
+        c.appendChild(p);
+      }
+    })();
+
+    let currentLang = localStorage.getItem('ld_lang') || 'en';
+
+    function toggleLanguageDropdown(e) {
+      if (e) e.stopPropagation();
+      const dropdown = document.getElementById('languageDropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('ld_lang', lang);
+      
+      // Update checkmark visibility in the dropdown menu
+      ['en', 'hi', 'gu'].forEach(l => {
+        const check = document.getElementById(`check-${l}`);
+        if (check) {
+          if (l === lang) {
+            check.classList.remove('hidden');
+          } else {
+            check.classList.add('hidden');
+          }
+        }
+      });
+      
+      document.getElementById('languageDropdown').classList.add('hidden');
+    }
+
+    // Populating profile elements
+    let userInitials = 'MM';
+    (() => {
+      const raw = sessionStorage.getItem('ld_user');
+      const user = raw ? JSON.parse(raw) : { name: 'Manoj Markana', role: 'Founder & CEO' };
+      const parts = user.name.trim().split(' ');
+      userInitials = parts.map(p => p[0]).join('').toUpperCase().slice(0, 2);
+
+      document.getElementById('avatarInitials').textContent = userInitials;
+      document.getElementById('dropName').textContent = user.name;
+      document.getElementById('dropRole').textContent = user.role;
+
+      // Set initial checkmark state in dropdown
+      changeLanguage(currentLang);
+    })();
+
+    // Dropdown toggler
+    function toggleDropdown() {
+      const dropdown = document.getElementById('profileDropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    // Close dropdowns on click outside
+    window.addEventListener('click', (e) => {
+      // Profile Dropdown
+      const profileDropdown = document.getElementById('profileDropdown');
+      const avatarBtn = document.getElementById('avatarInitials').parentNode;
+      if (profileDropdown && avatarBtn && !profileDropdown.contains(e.target) && !avatarBtn.contains(e.target)) {
+        profileDropdown.classList.add('hidden');
+      }
+
+      // Language Dropdown
+      const langDropdown = document.getElementById('languageDropdown');
+      const langBtn = document.getElementById('languageBtn');
+      if (langDropdown && langBtn && !langDropdown.contains(e.target) && !langBtn.contains(e.target)) {
+        langDropdown.classList.add('hidden');
+      }
+    });
+
+    // Auto-grow textarea
+    function autoGrow(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 160) + 'px';
+    }
+
+    // Sign out function
+    function signOut() {
+      sessionStorage.removeItem('ld_user');
+      window.location.href = 'index.html';
+    }
+
+    let chatActive = false;
+    function activateChat() {
+      if (chatActive) return;
+      chatActive = true;
+      document.getElementById('welcomeHeader').classList.add('hidden');
+      document.getElementById('suggestionChips').classList.add('hidden');
+      
+      const feed = document.getElementById('chatFeed');
+      feed.classList.remove('hidden');
+      
+      const container = document.getElementById('mainContainer');
+      container.classList.remove('justify-center');
+      container.classList.add('justify-end');
+    }
+
+    function appendMsg(html, role) {
+      const feed = document.getElementById('chatFeed');
+      const w = document.createElement('div');
+
+      if (role === 'ai') {
+        w.className = 'flex gap-3 bubble';
+        w.innerHTML = `
+          <div style="width:32px;height:32px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(30,58,95,0.5);border:1px solid rgba(200,169,110,0.25);box-shadow:0 0 10px rgba(200,169,110,0.08);">
+            <span class="material-symbols-outlined" style="font-size:16px;color:#C8A96E;">smart_toy</span>
+          </div>
+          <div class="glass-bubble-ai flex-1" style="padding:16px 20px;border-radius:18px;border-top-left-radius:4px;">
+            <p style="font-family:'Hanken Grotesk',sans-serif;font-size:14px;line-height:1.65;color:#D8D8E0;white-space:pre-wrap;">${html}</p>
+            <p style="font-family:'Hanken Grotesk';font-size:8.5px;letter-spacing:0.2em;color:rgba(216,216,224,0.25);text-transform:uppercase;margin-top:10px;">
+              <span class="material-symbols-outlined" style="font-size:10px;vertical-align:middle;margin-right:2px;color:rgba(200,169,110,0.45);">verified</span>
+              Security verified
+            </p>
+          </div>`;
+      } else {
+        w.className = 'flex gap-3 justify-end bubble';
+        w.innerHTML = `
+          <div class="glass-bubble-user" style="max-width:80%;padding:14px 18px;border-radius:18px;border-top-right-radius:4px;">
+            <p style="font-family:'Hanken Grotesk',sans-serif;font-size:14px;line-height:1.6;color:#D8D8E0;">${html}</p>
+          </div>
+          <div style="width:32px;height:32px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#C8A96E,#E8C97A);box-shadow:0 0 12px rgba(200,169,110,0.22);">
+            <span style="font-family:'Playfair Display',serif;font-size:10px;color:#091325;font-weight:600;">${userInitials}</span>
+          </div>`;
+      }
+
+      feed.appendChild(w);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function showTyping() {
+      const feed = document.getElementById('chatFeed');
+      const t = document.createElement('div');
+      t.id = 'typing';
+      t.className = 'flex gap-3 bubble';
+      t.innerHTML = `
+        <div style="width:32px;height:32px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(30,58,95,0.5);border:1px solid rgba(200,169,110,0.25);">
+          <span class="material-symbols-outlined" style="font-size:16px;color:#C8A96E;">smart_toy</span>
+        </div>
+        <div class="glass-bubble-ai" style="padding:14px 18px;border-radius:18px;border-top-left-radius:4px;display:flex;gap:5px;align-items:center;">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>`;
+      feed.appendChild(t);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function removeTyping() {
+      const t = document.getElementById('typing');
+      if (t) t.remove();
+    }
+
+    function send() {
+      const inp = document.getElementById('chatInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+
+      activateChat();
+      appendMsg(txt, 'user');
+      inp.value = '';
+      inp.style.height = 'auto';
+      showTyping();
+
+      fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ question: txt, language: currentLang })
+      })
+      .then(response => response.json())
+      .then(data => {
+        removeTyping();
+        if (data.answer) {
+          appendMsg(data.answer, 'ai');
+        } else {
+          appendMsg('No records found.', 'ai');
+        }
+      })
+      .catch(error => {
+        removeTyping();
+        console.error('Error:', error);
+        appendMsg('Connection Error: Unable to reach the Private Intelligence System. Ensure backend server is running.', 'ai');
+      });
+    }
+
+    function handleChip(text) {
+      document.getElementById('chatInput').value = text;
+      send();
+    }
+
+    // Enter key submits (without shift)
+    function handleKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        send();
+      }
+    }
+  </script>
+</body>
+</html>
