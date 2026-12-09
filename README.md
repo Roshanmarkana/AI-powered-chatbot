@@ -1,5 +1,5 @@
 [README (2).md](https://github.com/user-attachments/files/36090877/README.2.md)
-# LD Rajani – AI-Powered Company Chatbot
+# DiamondBot – AI-Powered Company Chatbot
 
 An AI-powered company information assistant built for **LD Rajani**. The application combines a web-based chat interface with a Python backend and a natural-language SQL agent, allowing authorized company users to ask questions about information stored in a PostgreSQL database.
 
